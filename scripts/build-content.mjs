@@ -101,7 +101,7 @@ function write(url,html){const dest=path.join(out,url,'index.html');fs.mkdirSync
 const oldXml=fs.readFileSync('sitemap.xml','utf8'),oldUrls=[...oldXml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1].replace(origin,''));
 assert.equal(new Set(oldUrls).size,oldUrls.length);
 const sourceLastmod=new Map([...oldXml.matchAll(/<url>\s*<loc>(.*?)<\/loc>([\s\S]*?)<\/url>/g)].map(m=>[m[1].replace(origin,''),(m[2].match(/<lastmod>(.*?)<\/lastmod>/)||[])[1]]));
-const target=2501, hubs=profiles.length+1, needed=target-oldUrls.length-hubs;
+const target=2502, hubs=profiles.length+1, needed=target-oldUrls.length-hubs;
 assert(needed>0&&needed<=profiles.length*topics.length);
 if(!buyer) for(const p of profiles){p.price+=75000;p.adr+=25;p.occupancy-=.03;p.furnishing+=5000;p.name=p.beds+'-bedroom '+p.kind.toLowerCase()+' portfolio investment';}
 const records=[];
